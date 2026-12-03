@@ -36,6 +36,8 @@ export const MAX_CATEGORIES = 3
 // DoliStore enforces no visible limit (a public product shows 14 screenshots on 2026-10-15); 10 is the common ceiling
 export const MAX_SCREENSHOTS = 10
 export const MAX_ZIP_BYTES = 80 * 1024 * 1024
+// DoliStore refuses a longer product name per language ("The field Module/product name (French) is too long")
+export const MAX_TITLE = 80
 
 export function dolibarrNumber(label) {
   return Number.parseInt(String(label).slice(1), 10)

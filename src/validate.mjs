@@ -1,5 +1,5 @@
 import {
-  CATEGORIES, DOLIBARR_VERSIONS, MAX_CATEGORIES, MAX_SCREENSHOTS, MAX_ZIP_BYTES, dolibarrNumber,
+  CATEGORIES, DOLIBARR_VERSIONS, MAX_CATEGORIES, MAX_SCREENSHOTS, MAX_TITLE, MAX_ZIP_BYTES, dolibarrNumber,
 } from './constants.mjs'
 import { COVER_MODES } from './cover.mjs'
 import { LAYOUTS, validateLayout } from './layout/checks.mjs'
@@ -56,6 +56,10 @@ export function validate(data, { version, zipBytes, create = false }) {
       if (String(text[field] ?? '').trim() === '') {
         errors.push(`dolistore/${lang}.md: empty ${label} (${field})`)
       }
+    }
+    const titleLength = [...String(text.title ?? '').trim()].length
+    if (titleLength > MAX_TITLE) {
+      errors.push(`dolistore/${lang}.md: the title has ${titleLength} characters, at most ${MAX_TITLE} (DoliStore limit)`)
     }
   }
 
