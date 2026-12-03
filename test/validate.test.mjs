@@ -62,6 +62,13 @@ test('bad module version, zip too large and too many screenshots fail', () => {
   assert.doesNotMatch(validate(ten, { version: '1.2.3' }).join('\n'), /screenshots/)
 })
 
+test('a title longer than 80 characters fails, counted in characters, in every language', () => {
+  const d = good(); d.langs.fr.title = 'é'.repeat(81)
+  assert.match(validate(d, ctx).join('\n'), /dolistore\/fr\.md: the title has 81 characters, at most 80/)
+  d.langs.fr.title = 'é'.repeat(80)
+  assert.deepEqual(validate(d, ctx), [])
+})
+
 test('missing product keys are reported', () => {
   const d = good(); delete d.product.id; delete d.product.support
   const errors = validate(d, ctx).join('\n')

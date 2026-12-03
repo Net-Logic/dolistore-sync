@@ -48,7 +48,7 @@ The language files then follow a fixed shape:
 
 ```markdown
 ---
-title: "Module name - what it does"   # the module name is the part before " - "
+title: "Module name - what it does"   # at most 80 characters (DoliStore limit), the module name is the part before " - "
 short: "At most 125 characters."
 start: "Open a third-party card and click **Send reminders**."   # optional, last installation step
 needs:                                                          # optional, extra prerequisites
